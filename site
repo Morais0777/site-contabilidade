@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ContabTech Soluções | Contabilidade Digital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0f1f3d;
+            --navy-mid: #1a3260;
+            --blue: #1a56db;
+            --blue-light: #e8effe;
+            --gold: #b8962e;
+            --gold-light: #f5ead6;
+            --ink: #0f1f3d;
+            --ink-mid: #4a5568;
+            --ink-faint: #9aaab8;
+            --cream: #faf8f4;
+            --white: #ffffff;
+            --border: #e2e8f0;
+            --border-strong: #c9d6e3;
+            --sans: 'Plus Jakarta Sans', sans-serif;
+            --serif: 'Playfair Display', serif;
+            /* Analista colors */
+            --web-dark: #060d1a;
+            --web-accent: #00d4ff;
+            --web-accent2: #ff6b35;
+            --web-purple: #7c3aed;
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--sans); background: var(--white); color: var(--ink); line-height: 1.6; overflow-x: hidden; }
+
+        /* ── HEADER ── */
+        header { position: fixed; width: 100%; top: 0; background: rgba(255,255,255,0.92); backdrop-filter: blur(20px); padding: 0 7%; height: 76px; display: flex; justify-content: space-between; align-items: center; z-index: 1000; border-bottom: 1px solid var(--border); transition: box-shadow 0.3s; }
+        header.scrolled { box-shadow: 0 4px 32px rgba(15,31,61,0.08); }
+        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-img { height: 40px; width: auto; object-fit: contain; }
+        .logo-text { font-family: var(--serif); font-size: 1.35rem; font-weight: 800; color: var(--navy); letter-spacing: -0.5px; }
+        .logo-text span { color: var(--blue); }
+        nav { display: flex; align-items: center; gap: 4px; }
+        nav a { color: var(--ink-mid); padding: 8px 14px; text-decoration: none; font-size: 0.88rem; font-weight: 500; border-radius: 8px; transition: all 0.2s; }
+        nav a:hover { color: var(--blue); background: var(--blue-light); }
+        .nav-cta { background: var(--navy) !important; color: var(--white) !important; font-weight: 700 !important; padding: 10px 22px !important; border-radius: 50px !important; margin-left: 8px; }
+        .nav-cta:hover { background: var(--blue) !important; }
+        .nav-produtos {
+            background: linear-gradient(135deg, #1a56db, #7c3aed) !important;
+            color: var(--white) !important; font-weight: 700 !important;
+            padding: 10px 22px !important; border-radius: 50px !important;
+            margin-left: 4px; position: relative;
+            box-shadow: 0 4px 20px rgba(26,86,219,0.35);
+            animation: nav-glow 3s ease-in-out infinite;
+        }
+        @keyframes nav-glow {
+            0%,100% { box-shadow: 0 4px 20px rgba(26,86,219,0.35); }
+            50% { box-shadow: 0 4px 32px rgba(124,58,237,0.5); }
+        }
+        .nav-produtos::after { content: 'NOVO'; position: absolute; top: -6px; right: -4px; background: var(--gold); color: var(--navy); font-size: 0.55rem; font-weight: 800; padding: 2px 5px; border-radius: 4px; letter-spacing: 0.5px; }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 5px; border: none; background: none; }
+        .hamburger span { width: 24px; height: 2px; background: var(--navy); border-radius: 2px; transition: all 0.3s; display: block; }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+        .mobile-menu { display: none; position: fixed; top: 76px; left: 0; right: 0; background: var(--white); padding: 20px 7%; border-bottom: 1px solid var(--border); box-shadow: 0 16px 48px rgba(15,31,61,0.1); z-index: 999; }
+        .mobile-menu.open { display: block; }
+        .mobile-menu a { display: block; padding: 14px 0; color: var(--ink-mid); text-decoration: none; font-size: 1rem; font-weight: 500; border-bottom: 1px solid var(--border); transition: color 0.2s; }
+        .mobile-menu a:hover { color: var(--blue); }
+        .mobile-menu a:last-child { border-bottom: none; }
+
+        /* ── PRODUCT BANNER ── */
+        .product-banner {
+            background: linear-gradient(90deg, #0a1628 0%, #1a1040 50%, #0a1628 100%);
+            padding: 0;
+            margin-top: 76px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .banner-scroll-track {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            white-space: nowrap;
+            animation: banner-scroll 28s linear infinite;
+            flex-shrink: 0;
+        }
+        @keyframes banner-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .banner-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 36px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: rgba(255,255,255,0.7);
+            border-right: 1px solid rgba(255,255,255,0.08);
+            flex-shrink: 0;
+        }
+        .banner-item .bi-dot { color: var(--gold); font-size: 1rem; }
+        .banner-item strong { color: var(--white); }
+        .banner-cta-fixed {
+            position: absolute;
+            right: 7%;
+            background: linear-gradient(135deg, #1a56db, #7c3aed);
+            color: white;
+            text-decoration: none;
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+            box-shadow: 0 4px 16px rgba(124,58,237,0.4);
+            animation: banner-pulse 2.5s ease-in-out infinite;
+            z-index: 2;
+        }
+        @keyframes banner-pulse {
+            0%,100% { box-shadow: 0 4px 16px rgba(124,58,237,0.4); }
+            50% { box-shadow: 0 4px 28px rgba(26,86,219,0.6); }
+        }
+        .banner-cta-fixed:hover { transform: translateY(-2px) scale(1.04); }
+
+        /* ── HERO ── */
+        .hero { min-height: 100vh; display: flex; align-items: center; padding: 80px 7% 80px; background: var(--cream); position: relative; overflow: hidden; }
+        .hero-bg-shape { position: absolute; pointer-events: none; }
+        .shape-circle { width: 600px; height: 600px; border-radius: 50%; border: 1px solid rgba(26,86,219,0.06); top: -200px; right: -150px; animation: rotateSlow 40s linear infinite; }
+        .shape-circle-2 { width: 400px; height: 400px; border-radius: 50%; border: 1px solid rgba(184,150,46,0.1); top: -50px; right: 50px; animation: rotateSlow 60s linear infinite reverse; }
+        .shape-grid { inset: 0; background-image: linear-gradient(rgba(26,86,219,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(26,86,219,0.03) 1px, transparent 1px); background-size: 48px 48px; }
+        @keyframes rotateSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .hero::after { content: ''; position: absolute; top: 0; right: 0; width: 38%; height: 100%; background: linear-gradient(135deg, transparent 40%, rgba(245,234,214,0.6) 100%); pointer-events: none; }
+        .hero-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; position: relative; z-index: 1; width: 100%; max-width: 1280px; }
+        .hero-left { max-width: 580px; }
+        .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--blue-light); color: var(--blue); border: 1px solid rgba(26,86,219,0.15); padding: 6px 16px; border-radius: 50px; font-size: 0.76rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 28px; animation: fadeInDown 0.8s ease both; }
+        .badge-dot { width: 6px; height: 6px; background: var(--blue); border-radius: 50%; animation: blink 2s infinite; }
+        @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+        .hero h1 { font-family: var(--serif); font-size: clamp(2.6rem,5vw,4rem); font-weight: 900; line-height: 1.1; letter-spacing: -1.5px; margin-bottom: 24px; color: var(--navy); animation: fadeInUp 0.9s ease 0.1s both; }
+        .hero h1 em { font-style: italic; color: var(--blue); }
+        .hero p { font-size: 1.05rem; color: var(--ink-mid); margin-bottom: 40px; line-height: 1.85; font-weight: 400; max-width: 480px; animation: fadeInUp 0.9s ease 0.2s both; }
+        .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; animation: fadeInUp 0.9s ease 0.3s both; }
+        .btn-primary { display: inline-flex; align-items: center; gap: 10px; padding: 15px 32px; background: var(--navy); color: var(--white); border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 0.92rem; transition: all 0.3s; box-shadow: 0 8px 24px rgba(15,31,61,0.2); }
+        .btn-primary:hover { background: var(--blue); transform: translateY(-3px); box-shadow: 0 16px 40px rgba(26,86,219,0.3); }
+        .btn-secondary { display: inline-flex; align-items: center; gap: 10px; padding: 15px 32px; background: var(--white); color: var(--navy); border: 1.5px solid var(--border-strong); border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 0.92rem; transition: all 0.3s; }
+        .btn-secondary:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-3px); }
+        .hero-right { animation: fadeInUp 0.9s ease 0.4s both; }
+        .hero-card-main { background: var(--white); border: 1px solid var(--border); border-radius: 24px; padding: 40px; box-shadow: 0 24px 80px rgba(15,31,61,0.1); position: relative; }
+        .hero-card-main::before { content: ''; position: absolute; top: 0; left: 40px; right: 40px; height: 3px; background: linear-gradient(90deg, var(--blue), var(--gold)); border-radius: 0 0 3px 3px; }
+        .hc-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 24px; }
+        .stats-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 24px; }
+        .stat-box { background: var(--white); padding: 24px 22px; text-align: center; }
+        .stat-box:first-child { border-radius: 14px 0 0 0; } .stat-box:nth-child(2) { border-radius: 0 14px 0 0; } .stat-box:nth-child(3) { border-radius: 0 0 0 14px; } .stat-box:last-child { border-radius: 0 0 14px 0; }
+        .stat-num { font-family: var(--serif); font-size: 2rem; font-weight: 900; color: var(--navy); line-height: 1; margin-bottom: 4px; }
+        .stat-desc { font-size: 0.72rem; font-weight: 600; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.8px; }
+        .trust-row { display: flex; align-items: center; gap: 12px; padding: 16px 18px; background: var(--gold-light); border-radius: 12px; border: 1px solid rgba(184,150,46,0.2); }
+        .trust-icon { width: 36px; height: 36px; background: var(--gold); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 0.9rem; flex-shrink: 0; }
+        .trust-text { font-size: 0.82rem; color: var(--ink-mid); font-weight: 500; line-height: 1.4; }
+        .trust-text strong { color: var(--ink); display: block; font-size: 0.88rem; }
+
+        /* ── SECTION BASE ── */
+        .section { padding: 100px 7%; position: relative; }
+        .section-label { display: inline-flex; align-items: center; gap: 10px; color: var(--blue); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 14px; }
+        .section-label::before { content: ''; width: 20px; height: 2px; background: var(--gold); }
+        .section-title { font-family: var(--serif); font-size: clamp(1.8rem,3.5vw,2.8rem); font-weight: 900; letter-spacing: -1px; line-height: 1.15; color: var(--navy); }
+        .section-title em { color: var(--blue); font-style: italic; }
+        .section-header-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; gap: 30px; flex-wrap: wrap; }
+        .section-desc { max-width: 380px; color: var(--ink-mid); font-size: 0.95rem; line-height: 1.8; }
+        .services-bg { background: var(--cream); }
+        .cards-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+        .card { background: var(--white); padding: 40px 32px; border-radius: 20px; border: 1px solid var(--border); transition: all 0.4s cubic-bezier(0.23,1,0.32,1); position: relative; overflow: hidden; }
+        .card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--blue), var(--gold)); transform: scaleX(0); transform-origin: left; transition: transform 0.4s cubic-bezier(0.23,1,0.32,1); }
+        .card:hover { border-color: var(--border-strong); box-shadow: 0 20px 60px rgba(15,31,61,0.1); transform: translateY(-8px); }
+        .card:hover::after { transform: scaleX(1); }
+        .card-icon { width: 52px; height: 52px; background: var(--blue-light); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: var(--blue); margin-bottom: 24px; transition: all 0.3s; }
+        .card:hover .card-icon { background: var(--navy); color: var(--white); }
+        .card h3 { font-family: var(--serif); font-size: 1.15rem; font-weight: 700; margin-bottom: 12px; color: var(--navy); }
+        .card p { color: var(--ink-mid); font-size: 0.9rem; line-height: 1.75; }
+        .card-tag { position: absolute; top: 24px; right: 24px; font-family: var(--serif); font-size: 2.8rem; font-weight: 900; color: rgba(15,31,61,0.04); line-height: 1; }
+        .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+        .why-card-main { background: var(--navy); border-radius: 24px; padding: 44px; position: relative; overflow: hidden; color: var(--white); }
+        .why-card-main::before { content: ''; position: absolute; top: -60px; right: -60px; width: 200px; height: 200px; border-radius: 50%; background: rgba(26,86,219,0.15); }
+        .why-card-main::after { content: ''; position: absolute; bottom: -40px; left: -40px; width: 160px; height: 160px; border-radius: 50%; background: rgba(184,150,46,0.1); }
+        .why-card-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 8px; display: block; }
+        .why-card-title { font-family: var(--serif); font-size: 1.5rem; font-weight: 800; margin-bottom: 32px; color: var(--white); position: relative; z-index: 1; }
+        .gauge-row { display: flex; flex-direction: column; gap: 20px; position: relative; z-index: 1; }
+        .gauge-item label { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 600; margin-bottom: 8px; color: rgba(255,255,255,0.7); }
+        .gauge-item label span { color: var(--gold); }
+        .gauge-bar { height: 5px; background: rgba(255,255,255,0.1); border-radius: 6px; overflow: hidden; }
+        .gauge-fill { height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--blue), #60a5fa); width: 0%; transition: width 1.5s cubic-bezier(0.23,1,0.32,1); }
+        .why-floating { position: absolute; bottom: -28px; right: 32px; background: linear-gradient(135deg, var(--gold), #e6c04a); border-radius: 16px; padding: 18px 26px; box-shadow: 0 20px 60px rgba(184,150,46,0.35); z-index: 2; }
+        .why-floating .big-num { font-family: var(--serif); font-size: 2.2rem; font-weight: 900; color: var(--navy); line-height: 1; }
+        .why-floating p { font-size: 0.72rem; font-weight: 700; color: rgba(15,31,61,0.65); text-transform: uppercase; letter-spacing: 1px; }
+        .feature-list { display: flex; flex-direction: column; gap: 28px; margin-top: 40px; }
+        .feature-item { display: flex; gap: 18px; align-items: flex-start; padding: 20px; background: var(--cream); border-radius: 14px; border: 1px solid var(--border); transition: all 0.3s; }
+        .feature-item:hover { border-color: var(--blue); background: var(--blue-light); transform: translateX(6px); }
+        .feature-icon { width: 42px; height: 42px; min-width: 42px; background: var(--white); border: 1px solid var(--border); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--blue); font-size: 1rem; transition: all 0.3s; }
+        .feature-item:hover .feature-icon { background: var(--blue); color: var(--white); border-color: var(--blue); }
+        .feature-text h4 { font-family: var(--serif); font-size: 0.98rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+        .feature-text p { font-size: 0.84rem; color: var(--ink-mid); line-height: 1.6; }
+        .testimonials-strip { background: var(--navy); padding: 70px 7%; }
+        .t-header { text-align: center; margin-bottom: 50px; }
+        .t-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+        .t-title { font-family: var(--serif); font-size: 2rem; font-weight: 900; color: var(--white); }
+        .t-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+        .t-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 32px 28px; transition: all 0.3s; }
+        .t-card:hover { background: rgba(255,255,255,0.08); transform: translateY(-4px); }
+        .t-stars { color: var(--gold); font-size: 0.85rem; letter-spacing: 2px; margin-bottom: 16px; }
+        .t-quote { font-size: 0.92rem; color: rgba(255,255,255,0.75); line-height: 1.75; margin-bottom: 24px; font-style: italic; }
+        .t-author { display: flex; align-items: center; gap: 12px; }
+        .t-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--gold)); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-weight: 900; font-size: 0.9rem; color: var(--white); flex-shrink: 0; }
+        .t-name { font-weight: 700; font-size: 0.88rem; color: var(--white); }
+        .t-role { font-size: 0.75rem; color: rgba(255,255,255,0.4); }
+        .faq-bg { background: var(--cream); }
+        .faq-container { max-width: 740px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+        .faq-item { background: var(--white); border: 1.5px solid var(--border); border-radius: 14px; overflow: hidden; transition: border-color 0.3s; }
+        .faq-item.open { border-color: rgba(26,86,219,0.3); box-shadow: 0 4px 20px rgba(26,86,219,0.08); }
+        .faq-question { width: 100%; background: none; border: none; color: var(--navy); padding: 22px 26px; text-align: left; font-family: var(--serif); font-weight: 700; font-size: 0.98rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+        .faq-toggle { width: 30px; height: 30px; min-width: 30px; border-radius: 50%; background: var(--blue-light); color: var(--blue); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; transition: all 0.3s; }
+        .faq-item.open .faq-toggle { background: var(--blue); color: var(--white); transform: rotate(45deg); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.23,1,0.32,1); }
+        .faq-answer-inner { padding: 20px 26px 22px; color: var(--ink-mid); font-size: 0.92rem; line-height: 1.85; border-top: 1px solid var(--border); }
+        .cta-section { padding: 80px 7%; background: var(--white); }
+        .cta-box { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%); border-radius: 28px; padding: 80px 70px; text-align: center; position: relative; overflow: hidden; }
+        .cta-box::before { content: ''; position: absolute; top: -120px; right: -120px; width: 480px; height: 480px; border-radius: 50%; background: radial-gradient(circle, rgba(26,86,219,0.2), transparent 70%); }
+        .cta-box h2 { font-family: var(--serif); font-size: clamp(1.8rem,4vw,2.8rem); font-weight: 900; letter-spacing: -1px; color: var(--white); margin-bottom: 16px; position: relative; z-index: 1; }
+        .cta-box h2 em { color: var(--gold); font-style: italic; }
+        .cta-box p { color: rgba(255,255,255,0.65); margin-bottom: 40px; font-size: 1.05rem; position: relative; z-index: 1; }
+        .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
+        .btn-gold { display: inline-flex; align-items: center; gap: 10px; padding: 16px 36px; background: linear-gradient(135deg, var(--gold), #e0b84a); color: var(--navy); border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 0.95rem; transition: all 0.3s; box-shadow: 0 8px 32px rgba(184,150,46,0.35); }
+        .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 16px 48px rgba(184,150,46,0.45); }
+        .btn-outline-white { display: inline-flex; align-items: center; gap: 10px; padding: 16px 36px; background: transparent; color: var(--white); border: 1.5px solid rgba(255,255,255,0.25); border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: all 0.3s; }
+        .btn-outline-white:hover { border-color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.08); transform: translateY(-3px); }
+        footer { background: var(--navy); color: var(--white); padding: 70px 7% 40px; }
+        .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+        .footer-brand .logo-text { color: var(--white); }
+        .footer-brand .logo-text span { color: var(--gold); }
+        .footer-brand p { color: rgba(255,255,255,0.5); font-size: 0.88rem; line-height: 1.85; max-width: 280px; margin-top: 16px; }
+        .social-links { display: flex; gap: 10px; margin-top: 24px; }
+        .social-link { width: 40px; height: 40px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.5); text-decoration: none; font-size: 1rem; transition: all 0.3s; }
+        .social-link:hover { border-color: var(--gold); color: var(--gold); background: rgba(184,150,46,0.1); transform: translateY(-3px); }
+        .footer-col h4 { font-family: var(--serif); font-size: 0.88rem; font-weight: 700; color: var(--white); margin-bottom: 20px; }
+        .footer-col a { display: block; color: rgba(255,255,255,0.45); text-decoration: none; font-size: 0.87rem; margin-bottom: 10px; transition: color 0.2s; }
+        .footer-col a:hover { color: var(--gold); }
+        .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.07); flex-wrap: wrap; gap: 16px; }
+        .footer-bottom p { color: rgba(255,255,255,0.3); font-size: 0.82rem; }
+        .whatsapp-fixo { position: fixed; bottom: 28px; right: 28px; background: #25d366; width: 58px; height: 58px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.6rem; text-decoration: none; box-shadow: 0 8px 32px rgba(37,211,102,0.4); z-index: 9999; transition: all 0.3s; }
+        .whatsapp-fixo:hover { transform: scale(1.1) translateY(-3px); }
+        .whatsapp-pulse { position: absolute; inset: 0; border-radius: 50%; background: #25d366; animation: wpulse 2.5s ease-out infinite; }
+        @keyframes wpulse { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(1.8); opacity: 0; } }
+        .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ══════════════════════════════
+           PÁGINA PRODUTOS
+        ══════════════════════════════ */
+        #page-produtos { display: none; min-height: 100vh; }
+        #page-produtos.active { display: block; }
+        #page-main.hidden { display: none; }
+
+        /* PRODUTOS HERO — muito mais chamativo */
+        .prod-hero {
+            background: #04080f;
+            padding: 130px 7% 80px;
+            position: relative;
+            overflow: hidden;
+            min-height: 520px;
+            display: flex;
+            align-items: center;
+        }
+        /* Animated grid */
+        .prod-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+            background-size: 64px 64px;
+            animation: grid-shift 20s linear infinite;
+        }
+        @keyframes grid-shift {
+            0% { background-position: 0 0; }
+            100% { background-position: 64px 64px; }
+        }
+        /* Orbs */
+        .prod-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+        }
+        .prod-orb-1 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(26,86,219,0.25), transparent 70%); top: -150px; left: -100px; animation: orb-float 8s ease-in-out infinite; }
+        .prod-orb-2 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(124,58,237,0.2), transparent 70%); bottom: -100px; right: -80px; animation: orb-float 10s ease-in-out 2s infinite reverse; }
+        .prod-orb-3 { width: 250px; height: 250px; background: radial-gradient(circle, rgba(0,212,255,0.12), transparent 70%); top: 30%; right: 20%; animation: orb-float 6s ease-in-out 1s infinite; }
+        @keyframes orb-float { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-30px) scale(1.08); } }
+
+        .prod-hero-inner {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            width: 100%;
+            max-width: 1300px;
+        }
+        .prod-hero-left { }
+        .prod-back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255,255,255,0.4);
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 50px;
+            padding: 7px 16px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            margin-bottom: 28px;
+            transition: all 0.25s;
+        }
+        .prod-back-btn:hover { color: var(--white); background: rgba(255,255,255,0.09); }
+        .prod-hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 16px;
+            border-radius: 50px;
+            background: linear-gradient(135deg, rgba(26,86,219,0.2), rgba(124,58,237,0.2));
+            border: 1px solid rgba(124,58,237,0.3);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #a78bfa;
+            margin-bottom: 20px;
+        }
+        .prod-hero-eyebrow i { color: var(--gold); }
+        .prod-hero h1 {
+            font-family: var(--serif);
+            font-size: clamp(2rem,4vw,3.2rem);
+            font-weight: 900;
+            line-height: 1.08;
+            letter-spacing: -1.5px;
+            color: var(--white);
+            margin-bottom: 18px;
+        }
+        .prod-hero h1 em { color: var(--gold); font-style: italic; }
+        .prod-hero h1 .text-cyan { color: #00d4ff; font-style: normal; }
+        .prod-hero-sub { color: rgba(255,255,255,0.55); font-size: 0.95rem; line-height: 1.8; margin-bottom: 36px; max-width: 480px; }
+        .prod-hero-stats { display: flex; gap: 32px; }
+        .prod-stat { }
+        .prod-stat-num { font-family: var(--serif); font-size: 1.7rem; font-weight: 900; color: var(--white); line-height: 1; }
+        .prod-stat-num em { color: #00d4ff; font-style: normal; }
+        .prod-stat-label { font-size: 0.68rem; font-weight: 600; color: rgba(255,255,255,0.35); text-transform: uppercase; letter-spacing: 1px; margin-top: 3px; }
+
+        /* Hero right — product cards preview */
+        .prod-hero-right { position: relative; }
+        .prod-cards-float {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .prod-mini-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 18px 22px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: all 0.3s;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+        }
+        .prod-mini-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(26,86,219,0.3); transform: translateX(6px); }
+        .prod-mini-card.active-card { border-color: rgba(26,86,219,0.5); background: rgba(26,86,219,0.1); }
+        .prod-mini-icon { width: 44px; height: 44px; min-width: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+        .prod-mini-icon.blue { background: linear-gradient(135deg, #1a56db, #3b82f6); color: white; box-shadow: 0 8px 24px rgba(26,86,219,0.4); }
+        .prod-mini-icon.gradient { background: linear-gradient(135deg, #7c3aed, #00d4ff); color: white; box-shadow: 0 8px 24px rgba(124,58,237,0.4); }
+        .prod-mini-info h4 { font-size: 0.87rem; font-weight: 700; color: var(--white); margin-bottom: 2px; }
+        .prod-mini-info p { font-size: 0.72rem; color: rgba(255,255,255,0.4); }
+        .prod-mini-arrow { margin-left: auto; color: rgba(255,255,255,0.2); font-size: 0.75rem; transition: all 0.3s; }
+        .prod-mini-card:hover .prod-mini-arrow { color: #60a5fa; transform: translateX(4px); }
+        .prod-mini-card.active-card .prod-mini-arrow { color: #60a5fa; }
+        .prod-hero-line { width: 2px; height: 40px; background: linear-gradient(180deg, rgba(26,86,219,0.4), rgba(124,58,237,0.4)); margin: 0 21px; border-radius: 2px; }
+
+        /* ── GRID DE SELEÇÃO DE PRODUTOS ── */
+        .prod-select-section { background: #07101f; padding: 0 7% 60px; }
+        .prod-select-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 48px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            padding-bottom: 0;
+            padding-top: 48px;
+        }
+        .prod-tab {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            border-radius: 12px 12px 0 0;
+            border: none;
+            background: transparent;
+            color: rgba(255,255,255,0.35);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -1px;
+            font-family: var(--sans);
+        }
+        .prod-tab:hover { color: rgba(255,255,255,0.7); }
+        .prod-tab.active { color: #60a5fa; border-bottom-color: #1a56db; background: rgba(26,86,219,0.06); }
+        .prod-tab i { font-size: 0.9rem; }
+
+        /* ── PRODUTO 1: NFS-e CORE ── */
+        .prod-panel { display: none; }
+        .prod-panel.active { display: block; }
+
+        .prod-main-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 28px;
+            overflow: hidden;
+        }
+
+        /* Header do produto */
+        .prod-card-head {
+            background: linear-gradient(135deg, #0d1b38 0%, #0f2050 50%, #1a1060 100%);
+            padding: 48px 52px;
+            display: flex;
+            align-items: flex-start;
+            gap: 28px;
+            position: relative;
+            overflow: hidden;
+        }
+        .prod-card-head::before {
+            content: '';
+            position: absolute;
+            top: -100px; right: -100px;
+            width: 350px; height: 350px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(26,86,219,0.15), transparent 70%);
+        }
+        .prod-icon-xl {
+            width: 68px; height: 68px; min-width: 68px;
+            background: linear-gradient(135deg, #1a56db, #3b82f6);
+            border-radius: 18px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.7rem; color: white;
+            box-shadow: 0 12px 40px rgba(26,86,219,0.5);
+            position: relative; z-index: 1;
+        }
+        .prod-head-text { position: relative; z-index: 1; flex: 1; }
+        .prod-version { display: inline-flex; align-items: center; gap: 6px; background: rgba(184,150,46,0.15); border: 1px solid rgba(184,150,46,0.25); color: #f0c84a; font-size: 0.65rem; font-weight: 700; padding: 3px 10px; border-radius: 50px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 10px; }
+        .prod-title { font-family: var(--serif); font-size: clamp(1.5rem,3vw,2.1rem); font-weight: 900; color: white; letter-spacing: -0.5px; margin-bottom: 10px; }
+        .prod-title span { color: #60a5fa; }
+        .prod-subtitle { color: rgba(255,255,255,0.55); font-size: 0.9rem; line-height: 1.65; max-width: 520px; }
+
+        .prod-kpi-strip {
+            display: flex;
+            gap: 0;
+            background: rgba(255,255,255,0.02);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .prod-kpi-item {
+            flex: 1;
+            padding: 20px 28px;
+            border-right: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .prod-kpi-item:last-child { border-right: none; }
+        .prod-kpi-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+        .prod-kpi-dot.green { background: #4ade80; box-shadow: 0 0 8px rgba(74,222,128,0.5); }
+        .prod-kpi-dot.blue { background: #60a5fa; box-shadow: 0 0 8px rgba(96,165,250,0.5); }
+        .prod-kpi-dot.gold { background: #fbbf24; box-shadow: 0 0 8px rgba(251,191,36,0.5); }
+        .prod-kpi-dot.purple { background: #a78bfa; box-shadow: 0 0 8px rgba(167,139,250,0.5); }
+        .prod-kpi-text { font-size: 0.75rem; color: rgba(255,255,255,0.45); line-height: 1.4; }
+        .prod-kpi-text strong { display: block; font-size: 0.85rem; color: rgba(255,255,255,0.85); font-weight: 600; margin-bottom: 1px; }
+
+        .prod-body { padding: 48px 52px; }
+
+        /* Dashboard mockup */
+        .dash-wrap { margin-bottom: 44px; }
+        .dash-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.25); margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+        .dash-label::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px rgba(74,222,128,0.6); display: block; animation: blink 1.5s ease infinite; }
+        .dashboard-mock { background: #0a1525; border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 24px; overflow: hidden; }
+        .dash-topbar { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .dash-dots { display: flex; gap: 6px; }
+        .dash-dot { width: 10px; height: 10px; border-radius: 50%; }
+        .dash-dot.red { background: #ff5f57; } .dash-dot.yellow { background: #ffbd2e; } .dash-dot.green { background: #28c840; }
+        .dash-title-bar { flex: 1; background: rgba(255,255,255,0.04); border-radius: 6px; height: 26px; display: flex; align-items: center; padding: 0 12px; }
+        .dash-title-bar span { font-size: 0.72rem; color: rgba(255,255,255,0.25); }
+        .dash-kpis { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-bottom: 14px; }
+        .dash-kpi { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); border-radius: 10px; padding: 14px; }
+        .dash-kpi-label { font-size: 0.58rem; color: rgba(255,255,255,0.25); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; }
+        .dash-kpi-value { font-family: var(--serif); font-size: 1.05rem; font-weight: 800; }
+        .dash-kpi-value.blue { color: #60a5fa; } .dash-kpi-value.green { color: #4ade80; } .dash-kpi-value.gold { color: #fbbf24; } .dash-kpi-value.red { color: #f87171; }
+        .dash-kpi-trend { font-size: 0.56rem; color: rgba(255,255,255,0.2); margin-top: 2px; }
+        .dash-kpi-trend.up { color: #4ade80; }
+        .dash-bottom { display: grid; grid-template-columns: 1.6fr 1fr; gap: 10px; }
+        .dash-chart-area { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.04); border-radius: 10px; padding: 14px; }
+        .dash-chart-title { font-size: 0.6rem; color: rgba(255,255,255,0.25); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 12px; }
+        .chart-bars { display: flex; align-items: flex-end; gap: 5px; height: 56px; }
+        .chart-bar { flex: 1; border-radius: 3px 3px 0 0; transition: opacity 0.3s; }
+        .dash-table-area { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.04); border-radius: 10px; padding: 14px; }
+        .dash-table-title { font-size: 0.6rem; color: rgba(255,255,255,0.25); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 12px; }
+        .dash-table-row { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.03); }
+        .dash-table-row:last-child { border-bottom: none; }
+        .dash-table-row span:first-child { font-size: 0.62rem; color: rgba(255,255,255,0.35); }
+        .dash-table-row span:last-child { font-size: 0.62rem; color: #60a5fa; font-weight: 600; }
+
+        /* Funcionalidades */
+        .prod-feat-title { font-family: var(--serif); font-size: 1.15rem; font-weight: 800; color: rgba(255,255,255,0.85); margin-bottom: 24px; display: flex; align-items: center; gap: 10px; }
+        .prod-feat-title::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.06); }
+        .prod-feat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 40px; }
+        .prod-feat-item { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start; transition: all 0.3s; }
+        .prod-feat-item:hover { background: rgba(26,86,219,0.08); border-color: rgba(26,86,219,0.2); transform: translateY(-2px); }
+        .prod-feat-icon { width: 36px; height: 36px; min-width: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; }
+        .prod-feat-text h4 { font-size: 0.83rem; font-weight: 700; color: rgba(255,255,255,0.8); margin-bottom: 3px; }
+        .prod-feat-text p { font-size: 0.75rem; color: rgba(255,255,255,0.35); line-height: 1.5; }
+
+        /* Highlights row */
+        .prod-hl-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 40px; }
+        .prod-hl-box { border-radius: 16px; padding: 24px; border: 1px solid; }
+        .prod-hl-box.blue-box { background: rgba(26,86,219,0.06); border-color: rgba(26,86,219,0.15); }
+        .prod-hl-box.gold-box { background: rgba(184,150,46,0.06); border-color: rgba(184,150,46,0.15); }
+        .prod-hl-title { font-family: var(--serif); font-size: 0.9rem; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+        .blue-box .prod-hl-title { color: #60a5fa; }
+        .gold-box .prod-hl-title { color: #fbbf24; }
+        .prod-hl-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+        .prod-hl-list li { display: flex; align-items: center; gap: 10px; font-size: 0.82rem; color: rgba(255,255,255,0.5); }
+        .blue-box .prod-hl-list li i { color: #60a5fa; font-size: 0.65rem; }
+        .gold-box .prod-hl-list li i { color: #fbbf24; font-size: 0.65rem; }
+
+        /* CTA de compra produto 1 */
+        .prod-buy-cta {
+            background: linear-gradient(135deg, #0d1b38, #1a1060);
+            border: 1px solid rgba(26,86,219,0.2);
+            border-radius: 20px;
+            padding: 36px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px;
+            flex-wrap: wrap;
+            position: relative;
+            overflow: hidden;
+        }
+        .prod-buy-cta::before { content: ''; position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; border-radius: 50%; background: rgba(26,86,219,0.1); }
+        .prod-buy-left { position: relative; z-index: 1; }
+        .prod-buy-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 6px; }
+        .prod-buy-title { font-family: var(--serif); font-size: 1.35rem; font-weight: 900; color: white; margin-bottom: 6px; }
+        .prod-buy-title em { color: var(--gold); font-style: italic; }
+        .prod-buy-desc { font-size: 0.8rem; color: rgba(255,255,255,0.4); }
+        .prod-buy-chips { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+        .prod-buy-chip { display: flex; align-items: center; gap: 5px; font-size: 0.7rem; color: rgba(255,255,255,0.5); }
+        .prod-buy-chip i { color: #4ade80; font-size: 0.65rem; }
+        .prod-buy-right { position: relative; z-index: 1; text-align: center; flex-shrink: 0; }
+        .buy-btn {
+            display: inline-flex; align-items: center; gap: 12px;
+            padding: 17px 40px;
+            background: linear-gradient(135deg, var(--gold), #e0b84a);
+            color: var(--navy);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.97rem;
+            transition: all 0.3s;
+            box-shadow: 0 12px 40px rgba(184,150,46,0.4);
+            white-space: nowrap;
+        }
+        .buy-btn:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(184,150,46,0.55); }
+        .buy-btn i { font-size: 1rem; }
+        .buy-note { font-size: 0.68rem; color: rgba(255,255,255,0.25); margin-top: 8px; }
+
+        /* ══════════════════════════════
+           PRODUTO 2: ANALISTA WEB — ULTRA CHAMATIVO
+        ══════════════════════════════ */
+        .web-card {
+            border-radius: 28px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Hero do analista — tela escura futurista */
+        .web-hero {
+            background: var(--web-dark);
+            padding: 56px 52px 52px;
+            position: relative;
+            overflow: hidden;
+        }
+        /* Animated scanline */
+        .web-hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 60%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--web-accent), transparent);
+            animation: scanline 4s linear infinite;
+        }
+        @keyframes scanline {
+            0% { top: 0%; left: -60%; }
+            100% { top: 100%; left: 150%; }
+        }
+        .web-hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 70% 20%, rgba(0,212,255,0.07), transparent),
+                radial-gradient(ellipse 60% 80% at 20% 80%, rgba(124,58,237,0.1), transparent);
+        }
+        /* Grid lines decorativas */
+        .web-grid-lines {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0,212,255,0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,212,255,0.025) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        /* Partículas decorativas */
+        .web-particles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+        .web-particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            border-radius: 50%;
+            background: var(--web-accent);
+            animation: particle-float linear infinite;
+            opacity: 0;
+        }
+        @keyframes particle-float {
+            0% { transform: translateY(100%) translateX(0); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-100px) translateX(20px); opacity: 0; }
+        }
+        .web-hero-content { position: relative; z-index: 2; }
+        .web-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 18px;
+            border-radius: 50px;
+            background: rgba(0,212,255,0.08);
+            border: 1px solid rgba(0,212,255,0.2);
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--web-accent);
+            margin-bottom: 24px;
+        }
+        .web-tag-pulse {
+            width: 6px; height: 6px; border-radius: 50%;
+            background: var(--web-accent);
+            animation: blink 1.2s ease infinite;
+            box-shadow: 0 0 8px var(--web-accent);
+        }
+        .web-hero h2 {
+            font-family: var(--serif);
+            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -1px;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+        .web-hero h2 .gradient-text {
+            background: linear-gradient(135deg, var(--web-accent), #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .web-hero h2 em { font-style: italic; color: var(--web-accent2); -webkit-text-fill-color: var(--web-accent2); }
+        .web-hero-sub { color: rgba(255,255,255,0.5); font-size: 0.92rem; line-height: 1.75; margin-bottom: 36px; max-width: 560px; margin-top: 12px; }
+
+        /* Browser mockup inline */
+        .web-browser-mock {
+            background: #0d1525;
+            border: 1px solid rgba(0,212,255,0.12);
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 36px;
+            box-shadow: 0 0 60px rgba(0,212,255,0.08), 0 24px 80px rgba(0,0,0,0.4);
+        }
+        .browser-bar {
+            background: #0a1020;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .browser-dots { display: flex; gap: 5px; }
+        .browser-dot { width: 8px; height: 8px; border-radius: 50%; }
+        .browser-dot.r { background: #ff5f57; } .browser-dot.y { background: #ffbd2e; } .browser-dot.g { background: #28c840; }
+        .browser-url { flex: 1; background: rgba(255,255,255,0.04); border-radius: 6px; height: 22px; display: flex; align-items: center; padding: 0 10px; gap: 6px; }
+        .browser-url-dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; }
+        .browser-url span { font-size: 0.62rem; color: rgba(255,255,255,0.25); }
+        .browser-content { padding: 20px; }
+        .bc-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+        .bc-logo { width: 60px; height: 8px; background: linear-gradient(90deg, #1a56db, #7c3aed); border-radius: 4px; }
+        .bc-nav-items { display: flex; gap: 12px; }
+        .bc-nav-item { width: 28px; height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; }
+        .bc-nav-item.active { background: rgba(0,212,255,0.3); }
+        .bc-hero-block { background: linear-gradient(135deg, rgba(26,86,219,0.12), rgba(124,58,237,0.08)); border-radius: 10px; padding: 20px; margin-bottom: 12px; text-align: center; }
+        .bc-headline { display: flex; flex-direction: column; gap: 6px; align-items: center; margin-bottom: 12px; }
+        .bc-h-line { height: 8px; border-radius: 4px; background: rgba(255,255,255,0.12); }
+        .bc-h-line.w60 { width: 60%; } .bc-h-line.w40 { width: 40%; background: linear-gradient(90deg, #00d4ff, #7c3aed); opacity: 0.6; }
+        .bc-cta-btn { display: inline-block; background: linear-gradient(135deg, #00d4ff, #7c3aed); border-radius: 20px; padding: 6px 16px; font-size: 0.6rem; color: white; font-weight: 700; }
+        .bc-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .bc-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); border-radius: 8px; padding: 12px; }
+        .bc-card-icon { width: 20px; height: 20px; border-radius: 6px; margin-bottom: 6px; }
+        .bc-card-icon.c1 { background: linear-gradient(135deg, #1a56db, #60a5fa); }
+        .bc-card-icon.c2 { background: linear-gradient(135deg, #7c3aed, #a78bfa); }
+        .bc-card-icon.c3 { background: linear-gradient(135deg, #00d4ff, #06b6d4); }
+        .bc-card-line { height: 5px; background: rgba(255,255,255,0.06); border-radius: 3px; margin-bottom: 3px; }
+        .bc-card-line.w80 { width: 80%; } .bc-card-line.w60 { width: 60%; }
+
+        /* Serviços web */
+        .web-services {
+            background: rgba(255,255,255,0.015);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding: 44px 52px;
+        }
+        .web-services-title { font-family: var(--serif); font-size: 1.15rem; font-weight: 800; color: rgba(255,255,255,0.85); margin-bottom: 24px; display: flex; align-items: center; gap: 10px; }
+        .web-services-title::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.06); }
+        .web-services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 36px; }
+        .web-service-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            padding: 22px 20px;
+            text-align: center;
+            transition: all 0.35s;
+            position: relative;
+            overflow: hidden;
+            cursor: default;
+        }
+        .web-service-card::before {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 2px;
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.35s;
+        }
+        .web-service-card:hover { transform: translateY(-6px); }
+        .web-service-card:hover::before { transform: scaleX(1); }
+        .ws1::before { background: linear-gradient(90deg, var(--web-accent), #7c3aed); }
+        .ws2::before { background: linear-gradient(90deg, #ff6b35, #fbbf24); }
+        .ws3::before { background: linear-gradient(90deg, #7c3aed, #ec4899); }
+        .ws4::before { background: linear-gradient(90deg, #4ade80, #00d4ff); }
+        .ws5::before { background: linear-gradient(90deg, #f97316, #ef4444); }
+        .ws6::before { background: linear-gradient(90deg, #fbbf24, #b8962e); }
+        .ws1:hover { border-color: rgba(0,212,255,0.2); background: rgba(0,212,255,0.04); }
+        .ws2:hover { border-color: rgba(255,107,53,0.2); background: rgba(255,107,53,0.04); }
+        .ws3:hover { border-color: rgba(124,58,237,0.2); background: rgba(124,58,237,0.04); }
+        .ws4:hover { border-color: rgba(74,222,128,0.2); background: rgba(74,222,128,0.04); }
+        .ws5:hover { border-color: rgba(249,115,22,0.2); background: rgba(249,115,22,0.04); }
+        .ws6:hover { border-color: rgba(251,191,36,0.2); background: rgba(251,191,36,0.04); }
+        .ws-icon { font-size: 1.5rem; margin-bottom: 10px; }
+        .ws-label { font-size: 0.8rem; font-weight: 700; color: rgba(255,255,255,0.7); margin-bottom: 4px; }
+        .ws-desc { font-size: 0.7rem; color: rgba(255,255,255,0.3); line-height: 1.4; }
+
+        /* CTA WhatsApp do Analista */
+        .web-cta-block {
+            background: linear-gradient(135deg, #060d1a 0%, #0d0825 50%, #060d1a 100%);
+            border: 1px solid rgba(0,212,255,0.15);
+            border-radius: 20px;
+            padding: 40px 44px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+        /* Glow animado */
+        .web-cta-block::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: -20%;
+            transform: translateY(-50%);
+            width: 300px; height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0,212,255,0.08), transparent 70%);
+            animation: cta-glow 3s ease-in-out infinite;
+        }
+        .web-cta-block::after {
+            content: '';
+            position: absolute;
+            top: 50%; right: -10%;
+            transform: translateY(-50%);
+            width: 250px; height: 250px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(124,58,237,0.1), transparent 70%);
+            animation: cta-glow 3s ease-in-out 1.5s infinite reverse;
+        }
+        @keyframes cta-glow { 0%,100% { opacity: 0.7; transform: translateY(-50%) scale(1); } 50% { opacity: 1; transform: translateY(-50%) scale(1.1); } }
+
+        .web-cta-left { position: relative; z-index: 1; flex: 1; }
+        .web-cta-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(37,211,102,0.1);
+            border: 1px solid rgba(37,211,102,0.25);
+            color: #4ade80;
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 50px;
+            margin-bottom: 14px;
+        }
+        .web-cta-badge-dot { width: 5px; height: 5px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 6px rgba(74,222,128,0.8); animation: blink 1.2s ease infinite; }
+        .web-cta-title {
+            font-family: var(--serif);
+            font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+            font-weight: 900;
+            color: var(--white);
+            line-height: 1.1;
+            margin-bottom: 10px;
+        }
+        .web-cta-title .accent { color: var(--web-accent); }
+        .web-cta-desc { font-size: 0.85rem; color: rgba(255,255,255,0.45); line-height: 1.7; margin-bottom: 18px; max-width: 420px; }
+        .web-cta-chips { display: flex; gap: 16px; flex-wrap: wrap; }
+        .web-cta-chip { display: flex; align-items: center; gap: 6px; font-size: 0.72rem; color: rgba(255,255,255,0.45); }
+        .web-cta-chip i { color: var(--web-accent); font-size: 0.65rem; }
+
+        .web-cta-right { position: relative; z-index: 1; text-align: center; flex-shrink: 0; }
+        .web-whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            padding: 18px 42px;
+            background: linear-gradient(135deg, #128c7e, #25d366);
+            color: var(--white);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1rem;
+            transition: all 0.3s;
+            box-shadow: 0 12px 40px rgba(37,211,102,0.35);
+            position: relative;
+            overflow: hidden;
+        }
+        .web-whatsapp-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+            transition: left 0.5s;
+        }
+        .web-whatsapp-btn:hover::before { left: 100%; }
+        .web-whatsapp-btn:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 20px 60px rgba(37,211,102,0.5); }
+        .web-whatsapp-btn i { font-size: 1.3rem; }
+        .web-cta-note { font-size: 0.7rem; color: rgba(255,255,255,0.25); margin-top: 10px; }
+        .web-cta-note i { color: #4ade80; margin-right: 4px; }
+
+        /* Typing animation */
+        .typing-text {
+            display: inline-block;
+            border-right: 2px solid var(--web-accent);
+            animation: type-cursor 0.8s step-end infinite;
+            padding-right: 3px;
+        }
+        @keyframes type-cursor { 0%,100% { border-color: var(--web-accent); } 50% { border-color: transparent; } }
+
+        /* Mini footer produtos */
+        .prod-mini-footer { background: #04080f; padding: 32px 7%; border-top: 1px solid rgba(255,255,255,0.05); }
+        .prod-mini-footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+        .prod-mini-footer p { color: rgba(255,255,255,0.2); font-size: 0.8rem; }
+        .prod-back-footer { color: rgba(255,255,255,0.3); font-size: 0.8rem; text-decoration: none; display: flex; align-items: center; gap: 6px; transition: color 0.2s; }
+        .prod-back-footer:hover { color: rgba(255,255,255,0.7); }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 1024px) {
+            .hero-inner { grid-template-columns: 1fr; gap: 50px; }
+            .cards-grid { grid-template-columns: 1fr 1fr; }
+            .why-grid { grid-template-columns: 1fr; gap: 60px; }
+            .t-grid { grid-template-columns: 1fr; gap: 16px; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .prod-hero-inner { grid-template-columns: 1fr; gap: 40px; }
+            .prod-body { padding: 36px; }
+            .prod-card-head { padding: 36px; flex-direction: column; }
+            .prod-feat-grid { grid-template-columns: 1fr; }
+            .prod-hl-row { grid-template-columns: 1fr; }
+            .dash-kpis { grid-template-columns: 1fr 1fr; }
+            .dash-bottom { grid-template-columns: 1fr; }
+            .web-services-grid { grid-template-columns: 1fr 1fr; }
+            .web-hero { padding: 40px 36px; }
+            .web-services { padding: 36px; }
+            .web-cta-block { padding: 32px 36px; flex-direction: column; text-align: center; }
+            .web-cta-chips { justify-content: center; }
+            .prod-kpi-strip { flex-direction: column; }
+            .prod-kpi-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.05); }
+            .prod-kpi-item:last-child { border-bottom: none; }
+        }
+        @media (max-width: 768px) {
+            header { padding: 0 5%; }
+            nav { display: none; }
+            .hamburger { display: flex; }
+            .section { padding: 70px 5%; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .hero { padding: 80px 5% 70px; }
+            .cta-box { padding: 48px 28px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+            .footer-bottom { flex-direction: column; align-items: flex-start; }
+            .banner-cta-fixed { display: none; }
+            .prod-hero { padding: 110px 5% 56px; }
+            .prod-select-section { padding: 0 5% 48px; }
+            .prod-select-tabs { overflow-x: auto; padding-bottom: 0; gap: 6px; }
+            .prod-tab { white-space: nowrap; font-size: 0.78rem; padding: 10px 16px; }
+            .prod-card-head { padding: 28px; }
+            .prod-body { padding: 28px; }
+            .prod-buy-cta { flex-direction: column; text-align: center; padding: 28px; }
+            .prod-buy-chips { justify-content: center; }
+            .web-services-grid { grid-template-columns: 1fr 1fr; }
+            .web-hero { padding: 36px 28px; }
+            .web-services { padding: 28px; }
+            .web-cta-block { padding: 28px; }
+            .prod-hero-stats { gap: 20px; }
+            .prod-mini-footer { padding: 24px 5%; }
+        }
+        @media (max-width: 480px) {
+            .hero-buttons,.cta-buttons { flex-direction: column; align-items: center; }
+            .btn-primary,.btn-secondary,.btn-gold,.btn-outline-white { width: 100%; justify-content: center; }
+            .buy-btn,.web-whatsapp-btn { width: 100%; justify-content: center; }
+            .web-services-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+    <a href="#" class="logo" onclick="showMain(); return false;">
+        <img src="https://drive.google.com/thumbnail?id=1i2aUmlcGPAnEe83NdJCX8cp4ap52EchO&sz=w200" alt="ContabTech Logo" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <span class="logo-text" style="display:none;">Contab<span>Tech</span></span>
+    </a>
+    <nav>
+        <a href="#inicio" onclick="showMain()">Início</a>
+        <a href="#servicos" onclick="showMain()">Serviços</a>
+        <a href="#sobre" onclick="showMain()">Sobre</a>
+        <a href="#faq" onclick="showMain()">Dúvidas</a>
+        <a href="#" class="nav-produtos" onclick="showProdutos(); return false;"><i class="fas fa-store" style="margin-right:5px;font-size:0.8rem;"></i>Produtos</a>
+        <a href="https://wa.me/SEUNUMERO" class="nav-cta" target="_blank">Falar com Especialista</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+    <a href="#inicio" onclick="showMain(); closeMobileMenu()">Início</a>
+    <a href="#servicos" onclick="showMain(); closeMobileMenu()">Serviços</a>
+    <a href="#sobre" onclick="showMain(); closeMobileMenu()">Sobre</a>
+    <a href="#faq" onclick="showMain(); closeMobileMenu()">Dúvidas</a>
+    <a href="#" onclick="showProdutos(); closeMobileMenu(); return false;" style="color:var(--blue);font-weight:700;">🛒 Produtos & Soluções</a>
+    <a href="https://wa.me/SEUNUMERO" style="color:var(--blue);font-weight:700;" target="_blank">💬 Falar com Especialista</a>
+</div>
+
+<!-- ══ PÁGINA PRINCIPAL ══ -->
+<div id="page-main">
+
+    <!-- BANNER SCROLLING -->
+    <div class="product-banner">
+        <div class="banner-scroll-track" id="bannerTrack">
+            <div class="banner-item"><span class="bi-dot">◆</span> <strong>NFS-e CORE Analytics</strong> — Leitura inteligente de XMLs fiscais</div>
+            <div class="banner-item"><span class="bi-dot">◆</span> Analista <strong>Web Especializado</strong> — Sites profissionais para seu negócio</div>
+            <div class="banner-item"><span class="bi-dot">◆</span> Dashboard completo de <strong>gestão tributária</strong></div>
+            <div class="banner-item"><span class="bi-dot">◆</span> <strong>Exportação</strong> em Excel e PDF com um clique</div>
+            <div class="banner-item"><span class="bi-dot">◆</span> <strong>Sites</strong> institucionais · e-commerce · landing pages</div>
+            <div class="banner-item"><span class="bi-dot">◆</span> Sistema <strong>sem instalação</strong> — acesse de qualquer dispositivo</div>
+            <!-- Duplicate for seamless loop -->
+            <div class="banner-item"><span class="bi-dot">◆</span> <strong>NFS-e CORE Analytics</strong> — Leitura inteligente de XMLs fiscais</div>
+            <div class="banner-item"><span class="bi-dot">◆</span> Analista <strong>Web Especializado</strong> — Sites profissionais para seu negócio</div>
+            <div class="banner-item"><span class="bi-dot">◆</span> Dashboard completo de <strong>gestão tributária</strong></div>
+            <div class="banner-item"><span class="bi-dot">◆</span> <strong>Exportação</strong> em Excel e PDF com um clique</div>
+            <div class="banner-item"><span class="bi-dot">◆</span> <strong>Sites</strong> institucionais · e-commerce · landing pages</div>
+            <div class="banner-item"><span class="bi-dot">◆</span> Sistema <strong>sem instalação</strong> — acesse de qualquer dispositivo</div>
+        </div>
+        <button class="banner-cta-fixed" onclick="showProdutos()">
+            <i class="fas fa-store" style="margin-right:6px;"></i>Ver Produtos
+        </button>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+        <div class="hero-bg-shape shape-grid"></div>
+        <div class="hero-bg-shape shape-circle"></div>
+        <div class="hero-bg-shape shape-circle-2"></div>
+        <div class="hero-inner">
+            <div class="hero-left">
+                <div class="hero-badge"><div class="badge-dot"></div><span>Contabilidade Digital</span></div>
+                <h1>Sua empresa no futuro,<br>com gestão <em>inteligente.</em></h1>
+                <p>Contabilidade estratégica e tecnologia de ponta para acelerar o crescimento do seu negócio — sem burocracia, sem complicação.</p>
+                <div class="hero-buttons">
+                    <a href="https://wa.me/SEUNUMERO" class="btn-primary" target="_blank"><span>Começar Agora</span><i class="fas fa-arrow-right"></i></a>
+                    <a href="#servicos" class="btn-secondary"><i class="fas fa-list"></i><span>Ver Serviços</span></a>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="hero-card-main">
+                    <div class="hc-label">Nossos Resultados</div>
+                    <div class="stats-2x2">
+                        <div class="stat-box"><div class="stat-num" data-count="500" data-suffix="+">0+</div><div class="stat-desc">Clientes Ativos</div></div>
+                        <div class="stat-box"><div class="stat-num" data-count="100" data-suffix="%">0%</div><div class="stat-desc">100% Digital</div></div>
+                        <div class="stat-box"><div class="stat-num" data-count="24" data-suffix="h">0h</div><div class="stat-desc">Suporte Online</div></div>
+                        <div class="stat-box"><div class="stat-num" data-count="98" data-suffix="%">0%</div><div class="stat-desc">Satisfação</div></div>
+                    </div>
+                    <div class="trust-row">
+                        <div class="trust-icon"><i class="fas fa-shield-halved"></i></div>
+                        <div class="trust-text"><strong>Certificados pelo CFC</strong>Conformidade total com a legislação fiscal brasileira</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section services-bg" id="servicos">
+        <div class="section-header-row">
+            <div>
+                <div class="section-label reveal">Soluções</div>
+                <h2 class="section-title reveal reveal-delay-1">Nossas<br><em>Especialidades</em></h2>
+            </div>
+            <p class="section-desc reveal reveal-delay-2">Oferecemos soluções completas de contabilidade digital para empresas de todos os portes — do MEI à média empresa.</p>
+        </div>
+        <div class="cards-grid">
+            <div class="card reveal reveal-delay-1"><div class="card-icon"><i class="fas fa-file-invoice-dollar"></i></div><h3>Imposto de Renda</h3><p>Conformidade total e otimização fiscal. Você não paga nem um centavo a mais do que o necessário.</p><div class="card-tag">01</div></div>
+            <div class="card reveal reveal-delay-2"><div class="card-icon"><i class="fas fa-rocket"></i></div><h3>Abertura de Empresa</h3><p>Do registro à primeira nota fiscal. Processo 100% digital e ágil para você focar no que importa.</p><div class="card-tag">02</div></div>
+            <div class="card reveal reveal-delay-3"><div class="card-icon"><i class="fas fa-chart-pie"></i></div><h3>Consultoria Contábil</h3><p>Relatórios inteligentes e planejamento tributário estratégico para maximizar os lucros do seu negócio.</p><div class="card-tag">03</div></div>
+            <div class="card reveal reveal-delay-1"><div class="card-icon"><i class="fas fa-building"></i></div><h3>Contabilidade Empresarial</h3><p>Gestão contábil completa com balanços, DRE e controle financeiro em tempo real.</p><div class="card-tag">04</div></div>
+            <div class="card reveal reveal-delay-2"><div class="card-icon"><i class="fas fa-users"></i></div><h3>Departamento Pessoal</h3><p>Folha de pagamento, eSocial, admissões e rescisões. Toda a gestão de RH sem dor de cabeça.</p><div class="card-tag">05</div></div>
+            <div class="card reveal reveal-delay-3"><div class="card-icon"><i class="fas fa-shield-alt"></i></div><h3>Regularização Fiscal</h3><p>Resolva pendências com a Receita Federal e prefeituras. Empresa regularizada e protegida.</p><div class="card-tag">06</div></div>
+        </div>
+    </section>
+
+    <!-- WHY US -->
+    <section class="section" id="sobre">
+        <div class="why-grid">
+            <div class="reveal" style="position:relative;padding-bottom:28px;">
+                <div class="why-card-main">
+                    <span class="why-card-label">Diferenciais</span>
+                    <div class="why-card-title">Por que a ContabTech?</div>
+                    <div class="gauge-row">
+                        <div class="gauge-item"><label>Atendimento Digital <span>100%</span></label><div class="gauge-bar"><div class="gauge-fill" data-width="100"></div></div></div>
+                        <div class="gauge-item"><label>Redução de Custos <span>até 40%</span></label><div class="gauge-bar"><div class="gauge-fill" data-width="75"></div></div></div>
+                        <div class="gauge-item"><label>Satisfação dos Clientes <span>98%</span></label><div class="gauge-bar"><div class="gauge-fill" data-width="98"></div></div></div>
+                        <div class="gauge-item"><label>Conformidade Fiscal <span>100%</span></label><div class="gauge-bar"><div class="gauge-fill" data-width="100"></div></div></div>
+                    </div>
+                </div>
+                <div class="why-floating"><div class="big-num">+500</div><p>Empresas Assessoradas</p></div>
+            </div>
+            <div class="reveal reveal-delay-2">
+                <div class="section-label" style="margin-bottom:12px;">Nossa Abordagem</div>
+                <h2 class="section-title" style="margin-bottom:16px;">Tecnologia que<br><em>simplifica sua vida.</em></h2>
+                <p style="color:var(--ink-mid);margin-bottom:36px;line-height:1.85;font-size:0.95rem;">Combinamos expertise contábil com ferramentas digitais modernas para oferecer uma experiência que vai além da contabilidade tradicional.</p>
+                <div class="feature-list">
+                    <div class="feature-item"><div class="feature-icon"><i class="fas fa-mobile-alt"></i></div><div class="feature-text"><h4>Tudo no seu celular</h4><p>Acesse relatórios, envie documentos e acompanhe tudo pelo smartphone.</p></div></div>
+                    <div class="feature-item"><div class="feature-icon"><i class="fas fa-bolt"></i></div><div class="feature-text"><h4>Respostas em até 2h</h4><p>Nossa equipe está sempre disponível para resolver suas dúvidas com agilidade.</p></div></div>
+                    <div class="feature-item"><div class="feature-icon"><i class="fas fa-lock"></i></div><div class="feature-text"><h4>Dados 100% seguros</h4><p>Seus dados são protegidos com criptografia de ponta e total sigilo profissional.</p></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials-strip">
+        <div class="t-header"><div class="t-label">Depoimentos</div><div class="t-title">O que nossos clientes dizem</div></div>
+        <div class="t-grid">
+            <div class="t-card reveal"><div class="t-stars">★★★★★</div><p class="t-quote">"A ContabTech transformou completamente a gestão financeira da minha empresa. Reduzi custos e finalmente entendo os números do meu negócio."</p><div class="t-author"><div class="t-avatar">MF</div><div><div class="t-name">Marcos Ferreira</div><div class="t-role">CEO · Ferreira Construções</div></div></div></div>
+            <div class="t-card reveal reveal-delay-1"><div class="t-stars">★★★★★</div><p class="t-quote">"Abri minha empresa em menos de uma semana. Processo totalmente digital, sem burocracia. Recomendo para qualquer empreendedor!"</p><div class="t-author"><div class="t-avatar">AS</div><div><div class="t-name">Ana Silva</div><div class="t-role">Fundadora · Studio Ana Fit</div></div></div></div>
+            <div class="t-card reveal reveal-delay-2"><div class="t-stars">★★★★★</div><p class="t-quote">"Atendimento incrível e sempre disponível. Meu imposto de renda foi entregue dentro do prazo sem nenhuma multa. Equipe de especialistas!"</p><div class="t-author"><div class="t-avatar">RP</div><div><div class="t-name">Ricardo Pinto</div><div class="t-role">Médico · Dr. Ricardo Pinto</div></div></div></div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq-bg" id="faq">
+        <div style="text-align:center;margin-bottom:60px;">
+            <div class="section-label reveal" style="justify-content:center;">Dúvidas Frequentes</div>
+            <h2 class="section-title reveal reveal-delay-1">Perguntas e <em>Respostas</em></h2>
+        </div>
+        <div class="faq-container">
+            <div class="faq-item reveal reveal-delay-1"><button class="faq-question" onclick="toggleFaq(this)"><span>Como funciona a contabilidade digital?</span><div class="faq-toggle"><i class="fas fa-plus"></i></div></button><div class="faq-answer"><div class="faq-answer-inner">Tudo é feito via plataforma online. Você envia documentos pelo WhatsApp ou pelo nosso sistema, e nossa equipe cuida de tudo com muito mais agilidade — sem papéis físicos, sem deslocamentos.</div></div></div>
+            <div class="faq-item reveal reveal-delay-2"><button class="faq-question" onclick="toggleFaq(this)"><span>Quem precisa declarar Imposto de Renda?</span><div class="faq-toggle"><i class="fas fa-plus"></i></div></button><div class="faq-answer"><div class="faq-answer-inner">Pessoas que receberam rendimentos tributáveis acima do limite estabelecido pela Receita Federal, que possuem bens acima de determinado valor, ou que realizaram operações em bolsa.</div></div></div>
+            <div class="faq-item reveal reveal-delay-3"><button class="faq-question" onclick="toggleFaq(this)"><span>Quais os benefícios de migrar para a ContabTech?</span><div class="faq-toggle"><i class="fas fa-plus"></i></div></button><div class="faq-answer"><div class="faq-answer-inner">Redução de custos operacionais, acesso a dados em tempo real, atendimento consultivo focado no crescimento do seu negócio, e uma equipe especializada sempre disponível.</div></div></div>
+            <div class="faq-item reveal"><button class="faq-question" onclick="toggleFaq(this)"><span>Quanto tempo leva para abrir uma empresa?</span><div class="faq-toggle"><i class="fas fa-plus"></i></div></button><div class="faq-answer"><div class="faq-answer-inner">Com a ContabTech, o processo é 100% digital e pode ser concluído em poucos dias úteis. Cuidamos de toda a burocracia para você focar no seu negócio.</div></div></div>
+            <div class="faq-item reveal reveal-delay-1"><button class="faq-question" onclick="toggleFaq(this)"><span>Atendem empresas de todos os portes?</span><div class="faq-toggle"><i class="fas fa-plus"></i></div></button><div class="faq-answer"><div class="faq-answer-inner">Sim! Atendemos desde MEIs e profissionais autônomos até pequenas e médias empresas. Temos planos personalizados para cada perfil e necessidade.</div></div></div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="cta-box reveal">
+            <h2>Pronto para transformar<br>sua gestão <em>financeira?</em></h2>
+            <p>Fale com um especialista e descubra como podemos ajudar seu negócio a crescer.</p>
+            <div class="cta-buttons">
+                <a href="https://wa.me/SEUNUMERO" class="btn-gold" target="_blank"><span>Falar no WhatsApp</span><i class="fab fa-whatsapp"></i></a>
+                <a href="https://www.instagram.com/contabtech_solucoes" class="btn-outline-white" target="_blank"><i class="fab fa-instagram"></i><span>Seguir no Instagram</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contato">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <span class="logo-text">Contab<span>Tech</span></span>
+                <p>Contabilidade digital e estratégica para empresas que querem crescer com inteligência e sem burocracia.</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/contabtech_solucoes" target="_blank" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@contabtech" target="_blank" class="social-link"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://wa.me/SEUNUMERO" target="_blank" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Serviços</h4>
+                <a href="#servicos">Imposto de Renda</a><a href="#servicos">Abertura de Empresa</a><a href="#servicos">Consultoria Contábil</a><a href="#servicos">Departamento Pessoal</a><a href="#servicos">Regularização Fiscal</a>
+            </div>
+            <div class="footer-col">
+                <h4>Links</h4>
+                <a href="#inicio">Início</a><a href="#sobre">Sobre Nós</a><a href="#faq">Dúvidas</a><a href="https://wa.me/SEUNUMERO" target="_blank">Fale Conosco</a><a href="https://www.instagram.com/contabtech_solucoes" target="_blank">Instagram</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 ContabTech Soluções — Todos os direitos reservados.</p>
+            <p style="opacity:0.4;font-size:0.78rem;">CNPJ: XX.XXX.XXX/XXXX-XX</p>
+        </div>
+    </footer>
+</div>
+
+<!-- ══ PÁGINA PRODUTOS ══ -->
+<div id="page-produtos">
+
+    <!-- HERO FUTURISTA -->
+    <div class="prod-hero">
+        <div class="prod-orb prod-orb-1"></div>
+        <div class="prod-orb prod-orb-2"></div>
+        <div class="prod-orb prod-orb-3"></div>
+        <div class="prod-hero-inner">
+            <div class="prod-hero-left">
+                <button class="prod-back-btn" onclick="showMain()"><i class="fas fa-arrow-left"></i> Voltar ao site</button>
+                <div class="prod-hero-eyebrow"><i class="fas fa-store"></i> Loja ContabTech · Soluções Digitais</div>
+                <h1>Ferramentas que <em>potencializam</em><br>sua <span class="text-cyan">contabilidade</span></h1>
+                <p class="prod-hero-sub">Desenvolvidos por especialistas do setor, nossos produtos e serviços foram criados para resolver problemas reais de escritórios e profissionais da área fiscal e digital.</p>
+                <div class="prod-hero-stats">
+                    <div class="prod-stat"><div class="prod-stat-num"><em>+</em>500</div><div class="prod-stat-label">Usuários Ativos</div></div>
+                    <div class="prod-stat"><div class="prod-stat-num">2<em>+</em></div><div class="prod-stat-label">Produtos / Serviços</div></div>
+                    <div class="prod-stat"><div class="prod-stat-num">100<em>%</em></div><div class="prod-stat-label">Satisfação garantida</div></div>
+                </div>
+            </div>
+            <div class="prod-hero-right">
+                <div class="prod-cards-float">
+                    <div class="prod-mini-card active-card" onclick="selectTab('nfse')">
+                        <div class="prod-mini-icon blue"><i class="fas fa-file-chart-column"></i></div>
+                        <div class="prod-mini-info">
+                            <h4>NFS-e CORE Analytics</h4>
+                            <p>Sistema de gestão de notas fiscais XML</p>
+                        </div>
+                        <div class="prod-mini-arrow"><i class="fas fa-arrow-right"></i></div>
+                    </div>
+                    <div class="prod-hero-line"></div>
+                    <div class="prod-mini-card" onclick="selectTab('web')">
+                        <div class="prod-mini-icon gradient"><i class="fas fa-globe"></i></div>
+                        <div class="prod-mini-info">
+                            <h4>Analista Web Especializado</h4>
+                            <p>Criação de sites para todo tipo de negócio</p>
+                        </div>
+                        <div class="prod-mini-arrow"><i class="fas fa-arrow-right"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TABS + PAINÉIS -->
+    <div class="prod-select-section">
+        <div class="prod-select-tabs">
+            <button class="prod-tab active" id="tab-nfse" onclick="selectTab('nfse')">
+                <i class="fas fa-file-chart-column"></i> NFS-e CORE Analytics
+            </button>
+            <button class="prod-tab" id="tab-web" onclick="selectTab('web')">
+                <i class="fas fa-globe"></i> Analista Web Especializado
+            </button>
+        </div>
+
+        <!-- PAINEL 1: NFS-e -->
+        <div class="prod-panel active" id="panel-nfse">
+            <div class="prod-main-card">
+                <!-- Header -->
+                <div class="prod-card-head">
+                    <div class="prod-icon-xl"><i class="fas fa-file-chart-column"></i></div>
+                    <div class="prod-head-text">
+                        <div class="prod-version"><i class="fas fa-circle" style="font-size:0.4rem;"></i> Versão 2025 · Novo</div>
+                        <div class="prod-title">NFS-e CORE <span>Analytics</span></div>
+                        <p class="prod-subtitle">Sistema inteligente de gestão e análise de Notas Fiscais de Serviço Eletrônicas — transforme XMLs em decisões estratégicas em segundos.</p>
+                    </div>
+                </div>
+                <!-- KPI strip -->
+                <div class="prod-kpi-strip">
+                    <div class="prod-kpi-item"><div class="prod-kpi-dot green"></div><div class="prod-kpi-text"><strong>Leitura Instantânea</strong>XMLs processados em segundos</div></div>
+                    <div class="prod-kpi-item"><div class="prod-kpi-dot blue"></div><div class="prod-kpi-text"><strong>Multi-Padrão</strong>Compatível com todos os municípios</div></div>
+                    <div class="prod-kpi-item"><div class="prod-kpi-dot gold"></div><div class="prod-kpi-text"><strong>Excel + PDF</strong>Exportação profissional</div></div>
+                    <div class="prod-kpi-item"><div class="prod-kpi-dot purple"></div><div class="prod-kpi-text"><strong>Web App</strong>Sem instalação, acesso direto</div></div>
+                </div>
+                <!-- Body -->
+                <div class="prod-body">
+                    <!-- Dashboard -->
+                    <div class="dash-wrap">
+                        <div class="dash-label">Sistema ao vivo · Dashboard em tempo real</div>
+                        <div class="dashboard-mock">
+                            <div class="dash-topbar">
+                                <div class="dash-dots"><div class="dash-dot red"></div><div class="dash-dot yellow"></div><div class="dash-dot green"></div></div>
+                                <div class="dash-title-bar"><span>NFS-e CORE Analytics · Dashboard Principal</span></div>
+                            </div>
+                            <div class="dash-kpis">
+                                <div class="dash-kpi"><div class="dash-kpi-label">Valor Bruto</div><div class="dash-kpi-value blue">R$ 284.750</div><div class="dash-kpi-trend up">↑ +12,4% este mês</div></div>
+                                <div class="dash-kpi"><div class="dash-kpi-label">Valor Líquido</div><div class="dash-kpi-value green">R$ 261.322</div><div class="dash-kpi-trend up">↑ Após impostos</div></div>
+                                <div class="dash-kpi"><div class="dash-kpi-label">Total de Notas</div><div class="dash-kpi-value gold">847 NFS-e</div><div class="dash-kpi-trend">Carregadas</div></div>
+                                <div class="dash-kpi"><div class="dash-kpi-label">Total Impostos</div><div class="dash-kpi-value red">R$ 23.428</div><div class="dash-kpi-trend">ISS · PIS · COFINS</div></div>
+                            </div>
+                            <div class="dash-bottom">
+                                <div class="dash-chart-area">
+                                    <div class="dash-chart-title">Faturamento por Período</div>
+                                    <div class="chart-bars">
+                                        <div class="chart-bar" style="height:45%;background:linear-gradient(180deg,#1a56db,#3b82f6);"></div>
+                                        <div class="chart-bar" style="height:62%;background:linear-gradient(180deg,#1a56db,#3b82f6);"></div>
+                                        <div class="chart-bar" style="height:38%;background:linear-gradient(180deg,#1a56db,#3b82f6);"></div>
+                                        <div class="chart-bar" style="height:75%;background:linear-gradient(180deg,#1a56db,#3b82f6);"></div>
+                                        <div class="chart-bar" style="height:55%;background:linear-gradient(180deg,#1a56db,#3b82f6);"></div>
+                                        <div class="chart-bar" style="height:88%;background:linear-gradient(180deg,#b8962e,#e0b84a);"></div>
+                                        <div class="chart-bar" style="height:100%;background:linear-gradient(180deg,#b8962e,#e0b84a);"></div>
+                                    </div>
+                                </div>
+                                <div class="dash-table-area">
+                                    <div class="dash-table-title">Tributos Detalhados</div>
+                                    <div class="dash-table-row"><span>ISS Retido</span><span>R$ 8.542</span></div>
+                                    <div class="dash-table-row"><span>PIS</span><span>R$ 4.681</span></div>
+                                    <div class="dash-table-row"><span>COFINS</span><span>R$ 6.023</span></div>
+                                    <div class="dash-table-row"><span>IRRF</span><span>R$ 2.891</span></div>
+                                    <div class="dash-table-row"><span>CSLL</span><span>R$ 1.291</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Funcionalidades -->
+                    <div class="prod-feat-title"><i class="fas fa-sparkles" style="color:#60a5fa;font-size:0.85rem;"></i> Principais Funcionalidades</div>
+                    <div class="prod-feat-grid">
+                        <div class="prod-feat-item"><div class="prod-feat-icon" style="background:rgba(26,86,219,0.15);color:#60a5fa;"><i class="fas fa-file-code"></i></div><div class="prod-feat-text"><h4>Leitura Automática de XMLs</h4><p>Reconhecimento de diferentes padrões de NFS-e de múltiplos municípios.</p></div></div>
+                        <div class="prod-feat-item"><div class="prod-feat-icon" style="background:rgba(74,222,128,0.12);color:#4ade80;"><i class="fas fa-gauge-high"></i></div><div class="prod-feat-text"><h4>Dashboard Financeiro Completo</h4><p>Valor bruto, líquido, notas e impostos em painel visual intuitivo.</p></div></div>
+                        <div class="prod-feat-item"><div class="prod-feat-icon" style="background:rgba(251,191,36,0.12);color:#fbbf24;"><i class="fas fa-chart-bar"></i></div><div class="prod-feat-text"><h4>Gráficos Dinâmicos</h4><p>Análise visual por categoria, período e tipo de tributo interativos.</p></div></div>
+                        <div class="prod-feat-item"><div class="prod-feat-icon" style="background:rgba(167,139,250,0.12);color:#a78bfa;"><i class="fas fa-filter"></i></div><div class="prod-feat-text"><h4>Filtros Avançados</h4><p>Notas ativas/canceladas, retenções, ISS retido, PF/PJ e tipo de serviço.</p></div></div>
+                        <div class="prod-feat-item"><div class="prod-feat-icon" style="background:rgba(248,113,113,0.12);color:#f87171;"><i class="fas fa-coins"></i></div><div class="prod-feat-text"><h4>Detalhamento de Tributos</h4><p>ISS, PIS, COFINS, IRRF e CSLL discriminados com precisão total.</p></div></div>
+                        <div class="prod-feat-item"><div class="prod-feat-icon" style="background:rgba(26,86,219,0.15);color:#60a5fa;"><i class="fas fa-file-export"></i></div><div class="prod-feat-text"><h4>Exportação Profissional</h4><p>Relatórios em Excel e PDF prontos para apresentação e arquivamento.</p></div></div>
+                    </div>
+                    <!-- Highlights -->
+                    <div class="prod-hl-row">
+                        <div class="prod-hl-box blue-box"><div class="prod-hl-title"><i class="fas fa-star"></i> Diferenciais</div><ul class="prod-hl-list"><li><i class="fas fa-check-circle"></i> Design moderno e responsivo</li><li><i class="fas fa-check-circle"></i> Alta performance com grande volume</li><li><i class="fas fa-check-circle"></i> Análise tributária em poucos cliques</li><li><i class="fas fa-check-circle"></i> Ideal para escritórios contábeis</li></ul></div>
+                        <div class="prod-hl-box gold-box"><div class="prod-hl-title"><i class="fas fa-users"></i> Perfeito Para</div><ul class="prod-hl-list"><li><i class="fas fa-circle"></i> Escritórios de contabilidade</li><li><i class="fas fa-circle"></i> Empresas prestadoras de serviço</li><li><i class="fas fa-circle"></i> Profissionais autônomos</li><li><i class="fas fa-circle"></i> Analistas financeiros</li></ul></div>
+                    </div>
+                    <!-- CTA Compra -->
+                    <div class="prod-buy-cta">
+                        <div class="prod-buy-left">
+                            <div class="prod-buy-label">Adquirir Agora</div>
+                            <div class="prod-buy-title">NFS-e CORE <em>Analytics</em></div>
+                            <div class="prod-buy-desc">Acesso completo ao sistema com todas as funcionalidades incluídas</div>
+                            <div class="prod-buy-chips">
+                                <div class="prod-buy-chip"><i class="fas fa-check"></i> Acesso Imediato</div>
+                                <div class="prod-buy-chip"><i class="fas fa-check"></i> Sem Instalação</div>
+                                <div class="prod-buy-chip"><i class="fas fa-check"></i> Suporte Incluso</div>
+                            </div>
+                        </div>
+                        <div class="prod-buy-right">
+                            <a href="https://pay.kiwify.com.br/sGUcqFJ" class="buy-btn" target="_blank"><i class="fas fa-cart-shopping"></i> Adquirir Sistema</a>
+                            <div class="buy-note">Pagamento seguro via Kiwify</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAINEL 2: ANALISTA WEB -->
+        <div class="prod-panel" id="panel-web">
+            <div class="web-card">
+
+                <!-- HERO do Analista -->
+                <div class="web-hero">
+                    <div class="web-grid-lines"></div>
+                    <div class="web-particles" id="webParticles"></div>
+                    <div class="web-hero-content">
+                        <div class="web-tag">
+                            <div class="web-tag-pulse"></div>
+                            Disponível Agora · Analista Web
+                        </div>
+                        <h2>
+                            Seu site do zero,<br>
+                            com <span class="gradient-text">design que vende</span><br>
+                            e tecnologia <em>de ponta</em>
+                        </h2>
+                        <p class="web-hero-sub">
+                            Analista especializado em desenvolvimento web para todo tipo de negócio — do escritório contábil ao e-commerce. Criamos experiências digitais que convertem visitantes em clientes.
+                        </p>
+
+                        <!-- Browser Mockup -->
+                        <div class="web-browser-mock">
+                            <div class="browser-bar">
+                                <div class="browser-dots"><div class="browser-dot r"></div><div class="browser-dot y"></div><div class="browser-dot g"></div></div>
+                                <div class="browser-url"><div class="browser-url-dot"></div><span>seusite.com.br — Criado pelo Analista Web ContabTech</span></div>
+                            </div>
+                            <div class="browser-content">
+                                <div class="bc-nav">
+                                    <div class="bc-logo"></div>
+                                    <div class="bc-nav-items"><div class="bc-nav-item"></div><div class="bc-nav-item active"></div><div class="bc-nav-item"></div><div class="bc-nav-item"></div></div>
+                                </div>
+                                <div class="bc-hero-block">
+                                    <div class="bc-headline"><div class="bc-h-line w60"></div><div class="bc-h-line w40"></div></div>
+                                    <div class="bc-cta-btn">Entrar em contato →</div>
+                                </div>
+                                <div class="bc-cards">
+                                    <div class="bc-card"><div class="bc-card-icon c1"></div><div class="bc-card-line w80"></div><div class="bc-card-line w60"></div></div>
+                                    <div class="bc-card"><div class="bc-card-icon c2"></div><div class="bc-card-line w80"></div><div class="bc-card-line w60"></div></div>
+                                    <div class="bc-card"><div class="bc-card-icon c3"></div><div class="bc-card-line w80"></div><div class="bc-card-line w60"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SERVIÇOS WEB -->
+                <div class="web-services">
+                    <div class="web-services-title"><i class="fas fa-code" style="color:#00d4ff;font-size:0.9rem;"></i> Tipos de Sites que Desenvolvemos</div>
+                    <div class="web-services-grid">
+                        <div class="web-service-card ws1">
+                            <div class="ws-icon">🏢</div>
+                            <div class="ws-label">Site Institucional</div>
+                            <div class="ws-desc">Presença profissional online para sua empresa ou escritório</div>
+                        </div>
+                        <div class="web-service-card ws2">
+                            <div class="ws-icon">🛒</div>
+                            <div class="ws-label">E-commerce</div>
+                            <div class="ws-desc">Loja virtual completa para vender produtos e serviços online</div>
+                        </div>
+                        <div class="web-service-card ws3">
+                            <div class="ws-icon">🚀</div>
+                            <div class="ws-label">Landing Page</div>
+                            <div class="ws-desc">Página de alta conversão focada em capturar leads e vendas</div>
+                        </div>
+                        <div class="web-service-card ws4">
+                            <div class="ws-icon">📊</div>
+                            <div class="ws-label">Dashboard / Sistema</div>
+                            <div class="ws-desc">Painel administrativo e sistemas web sob medida para seu negócio</div>
+                        </div>
+                        <div class="web-service-card ws5">
+                            <div class="ws-icon">📱</div>
+                            <div class="ws-label">Site Responsivo</div>
+                            <div class="ws-desc">Design adaptado para celular, tablet e desktop com perfeição</div>
+                        </div>
+                        <div class="web-service-card ws6">
+                            <div class="ws-icon">✨</div>
+                            <div class="ws-label">Redesign & Modernização</div>
+                            <div class="ws-desc">Atualização completa do visual e performance do seu site atual</div>
+                        </div>
+                    </div>
+
+                    <!-- CTA WHATSAPP ANALISTA -->
+                    <div class="web-cta-block">
+                        <div class="web-cta-left">
+                            <div class="web-cta-badge"><div class="web-cta-badge-dot"></div> Analista Online Agora</div>
+                            <div class="web-cta-title">
+                                Pronto para ter o site<br>
+                                que sua empresa <span class="accent">merece?</span>
+                            </div>
+                            <p class="web-cta-desc">
+                                Fale agora mesmo com nosso analista especializado e receba um orçamento personalizado. Atendimento rápido, projeto profissional, resultado garantido.
+                            </p>
+                            <div class="web-cta-chips">
+                                <div class="web-cta-chip"><i class="fas fa-check-circle"></i> Orçamento Gratuito</div>
+                                <div class="web-cta-chip"><i class="fas fa-check-circle"></i> Entrega Rápida</div>
+                                <div class="web-cta-chip"><i class="fas fa-check-circle"></i> Suporte Pós-entrega</div>
+                                <div class="web-cta-chip"><i class="fas fa-check-circle"></i> Design Exclusivo</div>
+                            </div>
+                        </div>
+                        <div class="web-cta-right">
+                            <a href="https://wa.me/5577981250227?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20ContabTech%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20servi%C3%A7o%20de%20desenvolvimento%20de%20sites." class="web-whatsapp-btn" target="_blank">
+                                <i class="fab fa-whatsapp"></i>
+                                Falar com Analista
+                            </a>
+                            <div class="web-cta-note"><i class="fas fa-clock"></i> Resposta em minutos · (77) 98125-0227</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Mini footer -->
+    <div class="prod-mini-footer">
+        <div class="prod-mini-footer-inner">
+            <p>© 2026 ContabTech Soluções · Produtos & Serviços Digitais</p>
+            <a href="#" onclick="showMain(); return false;" class="prod-back-footer"><i class="fas fa-arrow-left"></i> Voltar ao site principal</a>
+        </div>
+    </div>
+
+</div>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/SEUNUMERO" class="whatsapp-fixo" target="_blank" title="Falar no WhatsApp">
+    <div class="whatsapp-pulse"></div>
+    <i class="fab fa-whatsapp" style="position:relative;z-index:1;"></i>
+</a>
+
+<script>
+    // ── PAGE SWITCHING ──
+    function showProdutos() {
+        document.getElementById('page-main').classList.add('hidden');
+        document.getElementById('page-produtos').classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        createParticles();
+    }
+    function showMain() {
+        document.getElementById('page-produtos').classList.remove('active');
+        document.getElementById('page-main').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ── TAB SWITCHING ──
+    function selectTab(tab) {
+        document.querySelectorAll('.prod-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.prod-panel').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.prod-mini-card').forEach(c => c.classList.remove('active-card'));
+        document.getElementById('tab-' + tab).classList.add('active');
+        document.getElementById('panel-' + tab).classList.add('active');
+        if (tab === 'nfse') document.querySelectorAll('.prod-mini-card')[0].classList.add('active-card');
+        else document.querySelectorAll('.prod-mini-card')[1].classList.add('active-card');
+        if (tab === 'web') createParticles();
+        // scroll to tabs
+        const tabs = document.querySelector('.prod-select-tabs');
+        if (tabs) tabs.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ── PARTICLES ──
+    function createParticles() {
+        const container = document.getElementById('webParticles');
+        if (!container) return;
+        container.innerHTML = '';
+        const colors = ['#00d4ff', '#7c3aed', '#ff6b35', '#ffffff'];
+        for (let i = 0; i < 20; i++) {
+            const p = document.createElement('div');
+            p.className = 'web-particle';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.bottom = '0';
+            p.style.background = colors[Math.floor(Math.random() * colors.length)];
+            p.style.width = p.style.height = (Math.random() * 3 + 1) + 'px';
+            p.style.animationDuration = (Math.random() * 8 + 5) + 's';
+            p.style.animationDelay = (Math.random() * 6) + 's';
+            container.appendChild(p);
+        }
+    }
+
+    // ── HAMBURGER ──
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => { hamburger.classList.toggle('active'); mobileMenu.classList.toggle('open'); });
+    function closeMobileMenu() { hamburger.classList.remove('active'); mobileMenu.classList.remove('open'); }
+    document.addEventListener('click', (e) => { if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) closeMobileMenu(); });
+
+    // ── HEADER SCROLL ──
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => { header.classList.toggle('scrolled', window.scrollY > 50); });
+
+    // ── FAQ ──
+    function toggleFaq(btn) {
+        const item = btn.closest('.faq-item');
+        const answer = item.querySelector('.faq-answer');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(el => { el.classList.remove('open'); el.querySelector('.faq-answer').style.maxHeight = '0'; });
+        if (!isOpen) { item.classList.add('open'); answer.style.maxHeight = answer.scrollHeight + 'px'; }
+    }
+
+    // ── SCROLL REVEAL ──
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('#page-main .reveal').forEach(el => revealObserver.observe(el));
+
+    // ── GAUGE BARS ──
+    const gaugeObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) { entry.target.querySelectorAll('.gauge-fill').forEach(fill => { setTimeout(() => { fill.style.width = fill.dataset.width + '%'; }, 300); }); gaugeObserver.unobserve(entry.target); } });
+    }, { threshold: 0.3 });
+    const gaugeSection = document.querySelector('.why-card-main');
+    if (gaugeSection) gaugeObserver.observe(gaugeSection);
+
+    // ── COUNTER ──
+    const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) { entry.target.querySelectorAll('[data-count]').forEach(el => { const target = parseInt(el.dataset.count); const suffix = el.dataset.suffix || '+'; let start = 0; const duration = 1800; const step = target / (duration / 16); const timer = setInterval(() => { start += step; if (start >= target) { start = target; clearInterval(timer); } el.textContent = Math.floor(start) + suffix; }, 16); }); counterObserver.unobserve(entry.target); } });
+    }, { threshold: 0.5 });
+    const statsCard = document.querySelector('.stats-2x2');
+    if (statsCard) counterObserver.observe(statsCard);
+
+    // ── SMOOTH SCROLL ──
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href === '#') return;
+            e.preventDefault();
+            const target = document.querySelector(href);
+            if (target) window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' });
+        });
+    });
+</script>
+</body>
+</html>
